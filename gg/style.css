@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffd6ff, #e7c6ff, #c8b6ff, #b8c0ff);
+  color: #333;
+  overflow-x: hidden;
+}
+
+header {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: rgba(255, 255, 255, 0.5);
+  border-bottom: 2px solid #ffafcc;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-size: 2.6rem;
+  background: linear-gradient(90deg, #ff8fab, #ffc8dd, #bde0fe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glowText 3s infinite alternate;
+}
+
+@keyframes glowText {
+  from { text-shadow: 0 0 10px #fff3; }
+  to { text-shadow: 0 0 20px #ffb6ff; }
+}
+
+.sub {
+  font-style: italic;
+  font-size: 1.1rem;
+  color: #555;
+}
+
+nav {
+  margin-top: 1.5rem;
+}
+
+nav button {
+  background: linear-gradient(90deg, #a2d2ff, #cdb4db);
+  border: none;
+  border-radius: 25px;
+  padding: 0.6rem 1.2rem;
+  margin: 0.3rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+nav button.active {
+  background: linear-gradient(90deg, #ffafcc, #ffc8dd);
+  transform: scale(1.1);
+}
+
+nav button:hover {
+  transform: scale(1.05);
+}
+
+main {
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.tab-content {
+  display: none;
+  animation: fadeIn 1s ease;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* PERGUNTAS */
+#perguntas-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.pergunta-box {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 1.2rem;
+  width: 80%;
+  max-width: 450px;
+  box-shadow: 0 0 15px rgba(255, 200, 250, 0.5);
+}
+
+input {
+  padding: 0.6rem;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  width: 60%;
+  margin-top: 0.5rem;
+}
+
+button {
+  background: linear-gradient(90deg, #ffafcc, #ffc8dd);
+  border: none;
+  border-radius: 25px;
+  padding: 0.5rem 1.2rem;
+  margin-top: 0.8rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.pergunta-box img {
+  display: none;
+  width: 100%;
+  border-radius: 15px;
+  margin-top: 1rem;
+  animation: fadeIn 1s ease;
+}
+
+/* GALERIA */
+.galeria {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.galeria img {
+  width: 200px;
+  border-radius: 15px;
+  transition: transform 0.3s;
+}
+
+.galeria img:hover {
+  transform: scale(1.1);
+}
+
+/* Corações flutuando */
+#heart-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  color: #ff8fab;
+  animation: float 6s linear infinite;
+  font-size: 1.2rem;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-120vh) scale(0.5); opacity: 0; }
+}
+
+/* CIRILO */
+#cirilo img {
+  width: 150px;
+  margin-top: 1rem;
+  animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
